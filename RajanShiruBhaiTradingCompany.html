@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoTrade Pro - Advanced Algorithmic Trading Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px #667eea; }
+            50% { box-shadow: 0 0 20px #667eea, 0 0 30px #667eea; }
+            100% { box-shadow: 0 0 5px #667eea; }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .trading-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .trading-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .chart-animation {
+            animation: chartGrow 2s ease-out;
+        }
+
+        @keyframes chartGrow {
+            from { height: 0; opacity: 0; }
+            to { height: 100%; opacity: 1; }
+        }
+
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-bg {
+            background: radial-gradient(ellipse at center, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+        }
+
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+            color: #667eea;
+        }
+
+        .pricing-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .pricing-card:hover::before {
+            left: 100%;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .scroll-indicator {
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #667eea;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: particleFloat 8s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) translateX(0); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100vh) translateX(100px); }
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .stats-counter {
+                font-size: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .trading-card {
+                margin-bottom: 1rem;
+            }
+        }
+
+        .dashboard-mockup {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .chart-bar {
+            background: linear-gradient(to top, #667eea, #764ba2);
+            border-radius: 4px 4px 0 0;
+            animation: chartBarGrow 1.5s ease-out;
+        }
+
+        @keyframes chartBarGrow {
+            from { height: 0; }
+            to { height: var(--bar-height); }
+        }
+
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            animation: loadingDots 1.4s infinite ease-in-out;
+        }
+
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes loadingDots {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-lg"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">Parivardha Algo Trading</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-gray-300 hover:text-white transition-colors">Features</a>
+                <a href="#dashboard" class="text-gray-300 hover:text-white transition-colors">Dashboard</a>
+                <a href="#pricing" class="text-gray-300 hover:text-white transition-colors">Pricing</a>
+                <a href="#testimonials" class="text-gray-300 hover:text-white transition-colors">Reviews</a>
+                <button class="btn-premium px-6 py-2 rounded-lg text-white font-semibold">
+                    Get Started
+                </button>
+            </div>
+
+            <button class="md:hidden text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="slide-in-left">
+                <h1 class="hero-title text-6xl md:text-7xl font-bold mb-6 leading-tight">
+                    Master the Markets with
+                    <span class="gradient-text block">AI-Powered Trading</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Unlock the power of algorithmic trading with our advanced AI platform. 
+                    Execute trades 24/7, minimize risks, and maximize profits with precision algorithms.
+                </p>
+            </div>
+
+            <div class="slide-in-right flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <button class="btn-premium px-8 py-4 rounded-lg text-white font-semibold text-lg">
+                    <i class="fas fa-rocket mr-2"></i>Start Trading Now
+                </button>
+                <button class="glass-effect px-8 py-4 rounded-lg text-white font-semibold text-lg hover:bg-white hover:bg-opacity-10 transition-all">
+                    <i class="fas fa-play mr-2"></i>Watch Demo
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="fade-in grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div class="text-center">
+                    <div class="stats-counter" data-target="99.9">0</div>
+                    <p class="text-gray-400">Uptime %</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-counter" data-target="50000">0</div>
+                    <p class="text-gray-400">Active Traders</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-counter" data-target="1.2">0</div>
+                    <p class="text-gray-400">Billion Traded</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-counter" data-target="24">0</div>
+                    <p class="text-gray-400">7 Support</p>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down text-2xl text-gray-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6">
+                    Cutting-Edge <span class="gradient-text">Features</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Our platform combines advanced AI algorithms with real-time market analysis 
+                    to give you the ultimate trading advantage.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="trading-card rounded-2xl p-8 text-center">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-brain text-5xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI-Powered Algorithms</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Advanced machine learning models analyze market patterns and execute trades 
+                        with superhuman precision and speed.
+                    </p>
+                </div>
+
+                <div class="trading-card rounded-2xl p-8 text-center">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-bolt text-5xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Lightning Fast Execution</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Execute trades in microseconds with our low-latency infrastructure 
+                        and direct market access.
+                    </p>
+                </div>
+
+                <div class="trading-card rounded-2xl p-8 text-center">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-shield-alt text-5xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Risk Management</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Sophisticated risk controls and stop-loss mechanisms protect your capital 
+                        while maximizing profit potential.
+                    </p>
+                </div>
+
+                <div class="trading-card rounded-2xl p-8 text-center">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-chart-area text-5xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Real-Time Analytics</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Comprehensive market analysis with real-time data visualization 
+                        and predictive insights.
+                    </p>
+                </div>
+
+                <div class="trading-card rounded-2xl p-8 text-center">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-mobile-alt text-5xl text-red-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Mobile Trading</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Trade on the go with our responsive mobile platform. 
+                        Full functionality across all devices.
+                    </p>
+                </div>
+
+                <div class="trading-card rounded-2xl p-8 text-center">
+                    <div class="feature-icon mb-6">
+                        <i class="fas fa-users text-5xl text-indigo-500"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Copy Trading</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Follow and copy successful traders automatically. 
+                        Learn from the best while earning profits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Dashboard Preview -->
+    <section id="dashboard" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6">
+                    Professional <span class="gradient-text">Trading Dashboard</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Experience the power of our intuitive trading interface with real-time 
+                    market data and advanced charting tools.
+                </p>
+            </div>
+
+            <div class="dashboard-mockup">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8cbf1ca3-7d98-403c-b9b5-0b94f8a0c7ac.png" alt="Advanced algorithmic trading dashboard interface showing real-time market charts, portfolio performance graphs, trade execution panels, risk management controls, and AI-powered analytics in a dark professional theme with blue and purple accent colors" class="w-full rounded-lg" />
+            </div>
+
+            <!-- Dashboard Features -->
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div class="glass-effect rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-chart-line text-2xl text-blue-500 mr-3"></i>
+                        <h3 class="text-xl font-bold">Live Market Data</h3>
+                    </div>
+                    <p class="text-gray-300">Real-time price feeds from multiple exchanges with millisecond precision.</p>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-cogs text-2xl text-purple-500 mr-3"></i>
+                        <h3 class="text-xl font-bold">Strategy Builder</h3>
+                    </div>
+                    <p class="text-gray-300">Create custom trading strategies with our visual drag-and-drop interface.</p>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-bell text-2xl text-yellow-500 mr-3"></i>
+                        <h3 class="text-xl font-bold">Smart Alerts</h3>
+                    </div>
+                    <p class="text-gray-300">Intelligent notifications for market opportunities and trade executions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6">
+                    Choose Your <span class="gradient-text">Trading Plan</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Flexible pricing options designed for traders of all levels. 
+                    Start free and scale as you grow.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter Plan -->
+                <div class="pricing-card glass-effect rounded-2xl p-8 border">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Starter</h3>
+                        <div class="text-4xl font-bold mb-2">
+                            <span class="text-3xl">$</span>0
+                            <span class="text-lg text-gray-400 font-normal">/month</span>
+                        </div>
+                        <p class="text-gray-400">Perfect for beginners</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Basic trading algorithms</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>$1,000 trading limit</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Email support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Mobile app access</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full glass-effect py-3 rounded-lg font-semibold hover:bg-white hover:bg-opacity-10 transition-all">
+                        Get Started Free
+                    </button>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="pricing-card glass-effect rounded-2xl p-8 border-2 border-blue-500 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gradient-to-r from-blue-500 to-purple-600 px-4 py-1 rounded-full text-sm font-semibold">
+                            Most Popular
+                        </span>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Professional</h3>
+                        <div class="text-4xl font-bold mb-2">
+                            <span class="text-3xl">$</span>99
+                            <span class="text-lg text-gray-400 font-normal">/month</span>
+                        </div>
+                        <p class="text-gray-400">For serious traders</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Advanced AI algorithms</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>$100,000 trading limit</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Custom strategies</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Risk management tools</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full btn-premium py-3 rounded-lg font-semibold text-white">
+                        Start Professional
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card glass-effect rounded-2xl p-8 border">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                        <div class="text-4xl font-bold mb-2">
+                            <span class="text-3xl">$</span>499
+                            <span class="text-lg text-gray-400 font-normal">/month</span>
+                        </div>
+                        <p class="text-gray-400">For institutions</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Premium AI algorithms</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Unlimited trading</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Dedicated support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>White-label solution</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>API access</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full glass-effect py-3 rounded-lg font-semibold hover:bg-white hover:bg-opacity-10 transition-all">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6">
+                    What Our <span class="gradient-text">Traders Say</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Join thousands of successful traders who trust AlgoTrade Pro 
+                    for their algorithmic trading needs.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f6337935-58be-46cd-9450-72b6828d9f11.png" alt="Professional headshot of Sarah Chen, a successful female day trader with confident expression" class="w-15 h-15 rounded-full mr-4" />
+                        <div>
+                            <h4 class="font-bold">Sarah Chen</h4>
+                            <p class="text-gray-400">Day Trader</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "AlgoTrade Pro transformed my trading completely. The AI algorithms 
+                        consistently outperform my manual trades. My profits increased by 300%!"
+                    </p>
+                    <div class="flex text-yellow-500">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e6cbf8bd-8ebc-45cc-a173-02f6a0edd750.png" alt="Professional headshot of Michael Rodriguez, a quantitative analyst with analytical expression" class="w-15 h-15 rounded-full mr-4" />
+                        <div>
+                            <h4 class="font-bold">Michael Rodriguez</h4>
+                            <p class="text-gray-400">Quant Analyst</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "The platform's sophisticated risk management saved me from major losses 
+                        during market volatility. It's like having a professional team 24/7."
+                    </p>
+                    <div class="flex text-yellow-500">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="testimonial-card rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db3ff012-f2d5-4d71-a8fc-e7613676cb2e.png" alt="Professional headshot of Emma Thompson, a hedge fund manager with determined expression" class="w-15 h-15 rounded-full mr-4" />
+                        <div>
+                            <h4 class="font-bold">Emma Thompson</h4>
+                            <p class="text-gray-400">Fund Manager</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "The enterprise features are incredible. We manage multiple portfolios 
+                        effortlessly and the performance analytics are industry-leading."
+                    </p>
+                    <div class="flex text-yellow-500">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="glass-effect rounded-3xl p-12">
+                <h2 class="text-5xl font-bold mb-6">
+                    Ready to Start <span class="gradient-text">Trading Smarter?</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Join the algorithmic trading revolution. Start with our free plan 
+                    and experience the power of AI-driven trading strategies.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="btn-premium px-8 py-4 rounded-lg text-white font-semibold text-lg">
+                        <i class="fas fa-rocket mr-2"></i>Start Free Trial
+                    </button>
+                    <button class="glass-effect px-8 py-4 rounded-lg text-white font-semibold text-lg hover:bg-white hover:bg-opacity-10 transition-all">
+                        <i class="fas fa-calendar mr-2"></i>Schedule Demo
+                    </button>
+                </div>
+                
+                <p class="text-gray-400 mt-6">
+                    No credit card required • Setup in 2 minutes • Cancel anytime
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">AlgoTrade Pro</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Empowering traders worldwide with cutting-edge algorithmic trading technology.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Docs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Security</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-telegram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">© 2024 AlgoTrade Pro. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            
+            counters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    if (target >= 1000) {
+                        counter.textContent = Math.floor(current).toLocaleString();
+                    } else {
+                        counter.textContent = current.toFixed(1);
+                    }
+                }, 20);
+            });
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    
+                    // Trigger counter animation when stats section is visible
+                    if (entry.target.querySelector('.stats-counter')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animations
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Floating Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.8)';
+            }
+        });
+
+        // Mouse move parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.trading-card');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            cards.forEach((card, index) => {
+                const xRotation = (mouseY - 0.5) * 10;
+                const yRotation = (mouseX - 0.5) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.md\\:hidden');
+        const mobileMenu = document.createElement('div');
+        mobileMenu.className = 'hidden md:hidden absolute top-full left-0 right-0 bg-black bg-opacity-95 backdrop-blur-lg border-t border-gray-800';
+        mobileMenu.innerHTML = `
+            <div class="px-6 py-4 space-y-4">
+                <a href="#features" class="block text-gray-300 hover:text-white transition-colors">Features</a>
+                <a href="#dashboard" class="block text-gray-300 hover:text-white transition-colors">Dashboard</a>
+                <a href="#pricing" class="block text-gray-300 hover:text-white transition-colors">Pricing</a>
+                <a href="#testimonials" class="block text-gray-300 hover:text-white transition-colors">Reviews</a>
+                <button class="btn-premium w-full py-2 rounded-lg text-white font-semibold">
+                    Get Started
+                </button>
+            </div>
+        `;
+        
+        document.querySelector('nav').appendChild(mobileMenu);
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Chart Animation
+        function animateCharts() {
+            const charts = document.querySelectorAll('.chart-bar');
+            charts.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.height = `${Math.random() * 80 + 20}%`;
+                }, index * 100);
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Add loading animation to buttons
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!this.disabled) {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = `<div class="loading-dots"><span></span><span></span><span></span></div>`;
+                        this.disabled = true;
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.disabled = false;
+                        }, 2000);
+                    }
+                });
+            });
+        });
+
+        // Performance optimization: Throttle scroll events
+        let ticking = false;
+        function updateScrollEffects() {
+            // Navbar background update
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.8)';
+            }
+            
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateScrollEffects);
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
+
